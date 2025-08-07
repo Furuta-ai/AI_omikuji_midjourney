@@ -1,0 +1,481 @@
+/* リセットCSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 基本設定 */
+body {
+    font-family: 'Noto Sans JP', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 50%, #40e0d0 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 30px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    backdrop-filter: blur(15px);
+}
+
+/* ヘッダー */
+header {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    text-align: center;
+    padding: 50px 30px;
+    position: relative;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.1"/><circle cx="80" cy="30" r="1" fill="white" opacity="0.2"/><circle cx="40" cy="70" r="1.5" fill="white" opacity="0.15"/></svg>');
+}
+
+header h1 {
+    font-size: 2.2em;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.9;
+    font-weight: 500;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.description {
+    font-size: 0.95em;
+    opacity: 0.8;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+}
+
+/* メインコンテンツ */
+main {
+    padding: 40px 30px;
+}
+
+/* 診断セクション */
+.diagnosis-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.genre-selection {
+    margin-bottom: 30px;
+}
+
+.select-label {
+    display: block;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.genre-select {
+    width: 100%;
+    max-width: 300px;
+    padding: 15px 20px;
+    font-size: 1em;
+    font-weight: 500;
+    border: 3px solid #ff6b9d;
+    border-radius: 25px;
+    background: white;
+    color: #2c3e50;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    appearance: none;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6b9d"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 20px;
+}
+
+.genre-select:focus {
+    outline: none;
+    border-color: #40e0d0;
+    box-shadow: 0 0 0 4px rgba(64, 224, 208, 0.2);
+    transform: translateY(-2px);
+}
+
+.genre-select:hover {
+    border-color: #40e0d0;
+    transform: translateY(-2px);
+}
+
+.start-button {
+    background: linear-gradient(135deg, #40e0d0, #00b894);
+    color: white;
+    border: none;
+    padding: 18px 40px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(64, 224, 208, 0.3);
+    text-transform: none;
+}
+
+.start-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(64, 224, 208, 0.4);
+    background: linear-gradient(135deg, #00b894, #40e0d0);
+}
+
+.start-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 結果セクション */
+.result-section {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(64, 224, 208, 0.1), rgba(255, 107, 157, 0.1));
+    border-radius: 25px;
+    padding: 40px 30px;
+    margin-top: 30px;
+    border: 3px solid rgba(255, 107, 157, 0.2);
+}
+
+.result-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.selected-genre {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.prompt-container {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.prompt-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 20px;
+    font-size: 0.95em;
+    line-height: 1.6;
+    border: 3px solid #40e0d0;
+    border-radius: 20px;
+    background: white;
+    color: #2c3e50;
+    font-family: 'Noto Sans JP', monospace;
+    resize: vertical;
+    transition: all 0.3s ease;
+}
+
+.prompt-textarea:focus {
+    outline: none;
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2);
+}
+
+.copy-button {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 0.9em;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+}
+
+.copy-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+}
+
+.copy-status {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #00b894;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.share-button,
+.retry-button {
+    padding: 14px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.share-button {
+    background: linear-gradient(135deg, #1da1f2, #0d8bd9);
+    color: white;
+    box-shadow: 0 5px 15px rgba(29, 161, 242, 0.3);
+}
+
+.share-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(29, 161, 242, 0.4);
+}
+
+.retry-button {
+    background: linear-gradient(135deg, #40e0d0, #00b894);
+    color: white;
+    box-shadow: 0 5px 15px rgba(64, 224, 208, 0.3);
+}
+
+.retry-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(64, 224, 208, 0.4);
+}
+
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    header {
+        padding: 30px 15px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    main {
+        padding: 30px 15px;
+    }
+    
+    .fortune-display {
+        padding: 30px 15px;
+    }
+    
+    .fortune-text h2 {
+        font-size: 1.5em;
+    }
+    
+    .draw-button, .retry-button {
+        padding: 12px 25px;
+        font-size: 1.1em;
+    }
+    
+    .prompt-text {
+        font-size: 0.85em;
+        padding: 15px;
+    }
+    
+    .copy-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8em;
+    }
+    
+    .fortune-text h2 {
+        font-size: 1.3em;
+    }
+    
+    .prompt-result {
+        padding: 20px 15px;
+    }
+    
+    .info-section {
+        padding: 20px 15px;
+    }
+}
+
+/* アニメーション */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.result-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.selected-genre {
+    animation: bounceIn 0.8s ease-out;
+}
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #ff6b9d, #40e0d0);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #c44569, #00b894);
+}
+
+/* グロー効果 */
+.start-button,
+.copy-button,
+.share-button,
+.retry-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.start-button::before,
+.copy-button::before,
+.share-button::before,
+.retry-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+    transform: translate(-50%, -50%);
+}
+
+.start-button:active::before,
+.copy-button:active::before,
+.share-button:active::before,
+.retry-button:active::before {
+    width: 300px;
+    height: 300px;
+    top: 50%;
+    left: 50%;
+}
+
+/* インスタ映えスタイル */
+.container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 107, 157, 0.1), transparent, rgba(64, 224, 208, 0.1), transparent);
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ホバー効果強化 */
+.genre-select:hover,
+.prompt-textarea:hover {
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.15);
+}
+
+/* フォーカス効果 */
+.genre-select:focus,
+.prompt-textarea:focus {
+    transform: translateY(-2px);
+}
+
+/* グラデーションアクセント */
+.result-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff6b9d, #40e0d0, #ff6b9d);
+    border-radius: 25px 25px 0 0;
+}
+
+.result-section {
+    position: relative;
+}

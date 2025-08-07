@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIプロンプトおみくじ｜Midjourney専用版</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ AIプロンプトおみくじ</h1>
+            <p class="subtitle">Midjourney専用版</p>
+            <p class="description">あなたの創作意欲を刺激する、今日のお題プロンプト</p>
+        </header>
+
+        <main>
+            <div class="diagnosis-section">
+                <div class="genre-selection">
+                    <label for="genreSelect" class="select-label">ジャンルを選んでね 💫</label>
+                    <select id="genreSelect" class="genre-select">
+                        <option value="">ランダム（おまかせ）</option>
+                        <option value="fantasy">ファンタジー</option>
+                        <option value="portrait">ポートレート</option>
+                        <option value="landscape">風景・自然</option>
+                        <option value="scifi">SF・未来</option>
+                        <option value="architecture">建築・空間</option>
+                        <option value="abstract">抽象・アート</option>
+                        <option value="animals">動物・生物</option>
+                        <option value="food">料理・グルメ</option>
+                    </select>
+                </div>
+
+                <button id="startButton" class="start-button">
+                    🎲 診断スタート
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2 class="result-title">今日のお題プロンプト ✨</h2>
+                <div class="selected-genre" id="selectedGenre"></div>
+                
+                <div class="prompt-container">
+                    <textarea id="promptTextarea" class="prompt-textarea" readonly></textarea>
+                    <button id="copyButton" class="copy-button">📋 コピー</button>
+                    <div class="copy-status" id="copyStatus"></div>
+                </div>
+
+                <div class="cta-buttons">
+                    <button id="shareButton" class="share-button">
+                        🐦 Xでシェア
+                    </button>
+                    <button id="retryButton" class="retry-button">
+                        🔄 もう一回診断する
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
